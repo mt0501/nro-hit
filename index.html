@@ -32,7 +32,25 @@
 <body>
 <div class="wrap">
   <div class="top-warn"><span class="badge18">18+</span> Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.</div>
-  <div class="banner">
+  
+<div id="authBar" style="background:#7a2900;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffb74d;font-size:12px;color:#fff">
+  <span id="userStatus">👤 Khách (Chưa đăng nhập)</span>
+  <div>
+    <button onclick="openAuth('login')" id="btnLogin" style="background:#ff9900;color:#2b1100;border:1px solid #fff;padding:4px 10px;border-radius:4px;font-weight:bold;cursor:pointer">Đăng Nhập</button>
+    <button onclick="openAuth('reg')" id="btnReg" style="background:#2e7d32;color:#fff;border:1px solid #fff;padding:4px 10px;border-radius:4px;font-weight:bold;cursor:pointer;margin-left:4px">Đăng Ký</button>
+    <button onclick="logoutUser()" id="btnOut" style="display:none;background:#c62828;color:#fff;border:1px solid #fff;padding:4px 10px;border-radius:4px;font-weight:bold;cursor:pointer">Thoát</button>
+  </div>
+</div>
+<div id="authModal" style="display:none;background:#fff3e0;border-bottom:2px solid #802b00;padding:14px">
+  <h3 id="authTitle" style="color:#801300;margin-bottom:8px;font-size:15px">Đăng Nhập Tài Khoản</h3>
+  <input id="aUser" placeholder="Tên tài khoản (viết liền không dấu)..." style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #9c3d00;border-radius:4px">
+  <input id="aPass" type="password" placeholder="Mật khẩu..." style="width:100%;padding:8px;margin-bottom:10px;border:1px solid #9c3d00;border-radius:4px">
+  <div style="display:flex;gap:8px">
+    <button onclick="submitAuth()" style="flex:1;padding:8px;background:#b71c1c;color:#ffeb3b;font-weight:bold;border:none;border-radius:4px;cursor:pointer">Xác Nhận</button>
+    <button onclick="document.getElementById('authModal').style.display='none'" style="padding:8px 14px;background:#757575;color:#fff;border:none;border-radius:4px;cursor:pointer">Đóng</button>
+  </div>
+</div>
+<div class="banner">
     <div class="logo-txt">NGỌC RỒNG LEGEND</div>
     <div class="logo-sub">ONLINE • SERVER 24/7</div>
   </div>
@@ -115,4 +133,32 @@
   Bản Quyền thuộc về Ngọc Rồng Legend - Điều Khoản Sử Dụng
 </div>
 </div>
-<script>function st(id,btn){document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".nav button").forEach(e=>e.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}function cp(t){navigator.clipboard.writeText(t);alert("Đã sao chép: "+t);}function qr(){var u=document.getElementById("u").value.trim(),m=document.getElementById("m").value;if(!u){alert("Nhập tên tài khoản!");return;}var n="NAP "+u;var momoData="2|99|0862502304|NGUYEN MINH TRI||0|0|"+m+"|"+n+"|transfer_myqr";document.getElementById("qimg").src="https://api.qrserver."+"com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(momoData);document.getElementById("qnote").innerHTML=n+"<br><span style=color:#2b1100;font-size:12px>Ví MoMo: <b>0862502304</b> (NGUYEN MINH TRI)</span>";document.getElementById("qbox").style.display="block";}</script></body></html>
+<script>function st(id,btn){document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".nav button").forEach(e=>e.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}function cp(t){navigator.clipboard.writeText(t);alert("Đã sao chép: "+t);}function qr(){var u=document.getElementById("u").value.trim(),m=document.getElementById("m").value;if(!u){alert("Nhập tên tài khoản!");return;}var n="NAP "+u;var momoData="2|99|0862502304|NGUYEN MINH TRI||0|0|"+m+"|"+n+"|transfer_myqr";document.getElementById("qimg").src="https://api.qrserver."+"com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(momoData);document.getElementById("qnote").innerHTML=n+"<br><span style=color:#2b1100;font-size:12px>Ví MoMo: <b>0862502304</b> (NGUYEN MINH TRI)</span>";document.getElementById("qbox").style.display="block";}
+var authMode="login";
+function openAuth(m){authMode=m;document.getElementById("authTitle").innerText=(m==="login"?"Đăng Nhập Tài Khoản":"Đăng Ký Tài Khoản Mới");document.getElementById("authModal").style.display="block";}
+function submitAuth(){
+  var u=document.getElementById("aUser").value.trim(),p=document.getElementById("aPass").value.trim();
+  if(!u||!p){alert("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");return;}
+  localStorage.setItem("nro_user",u);
+  updateAuthUI();
+  document.getElementById("authModal").style.display="none";
+  alert((authMode==="login"?"Đăng nhập thành công: ":"Đăng ký thành công: ")+u);
+}
+function logoutUser(){localStorage.removeItem("nro_user");updateAuthUI();}
+function updateAuthUI(){
+  var u=localStorage.getItem("nro_user");
+  if(u){
+    document.getElementById("userStatus").innerHTML="👤 Xin chào, <b style=color:#ffeb3b>"+u+"</b>";
+    document.getElementById("btnLogin").style.display="none";
+    document.getElementById("btnReg").style.display="none";
+    document.getElementById("btnOut").style.display="inline-block";
+    if(document.getElementById("u")) document.getElementById("u").value=u;
+  }else{
+    document.getElementById("userStatus").innerText="👤 Khách (Chưa đăng nhập)";
+    document.getElementById("btnLogin").style.display="inline-block";
+    document.getElementById("btnReg").style.display="inline-block";
+    document.getElementById("btnOut").style.display="none";
+  }
+}
+window.addEventListener("load",updateAuthUI);
+</script></body></html>

@@ -59,7 +59,7 @@
   <h1>Ngọc Rồng Legend</h1>
   <p>Tựa game nhập vai hành động chuẩn nguyên tác 7 Viên Ngọc Rồng. Hệ thống Đệ tử, Cải trang, Săn Boss và Đấu trường rực lửa đang chờ đón các chiến binh!</p>
   <div class="btn-group">
-    <a class="btn btn-download" href="https://github.com">⬇ Tải Game Android (.APK)</a>
+    <a class="btn btn-download" href="https://github.com/mt0501/nro-hit/releases/download/v1.0/NRO_Online_sign.apk">⬇ Tải Game Android (.APK)</a>
     <a class="btn btn-topup" href="#nap-tien">💎 Nạp Thẻ / Chuyển Khoản</a>
   </div>
   <p style="margin-top:14px; font-size:12px; color:#94a3b8;">Phiên bản v1.0 • Dung lượng ~50MB • Tự động kết nối máy chủ</p>
@@ -143,7 +143,7 @@
     // Thay MBBank va 0123456789 bang Ngan hang va So tai khoan cua ban
     var bankId = "MB";
     var accountNo = "0123456789";
-    var qrUrl = "https://vietqr.io" + bankId + "-" + accountNo + "-compact2.png?amount=" + amount + "&addInfo=" + encodeURIComponent(memo);
+    var qrUrl = "https://img.vietqr.io/image/" + bankId + "-" + accountNo + "-compact2.png?amount=" + amount + "&addInfo=" + encodeURIComponent(memo);
     document.getElementById("qrImg").src = qrUrl;
     document.getElementById("memoText").innerText = memo;
     document.getElementById("qrResult").style.display = "block";

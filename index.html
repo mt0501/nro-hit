@@ -91,7 +91,7 @@
 </div>
 <div id="t4" class="tab">
   <div class="sec">
-    <h2>Nạp Ngọc Tự Động Qua VietQR</h2>
+    <h2>Nạp Ngọc Qua Ví MoMo</h2>
     <p><strong>Tên tài khoản game:</strong><br><input id="u" placeholder="Nhập chính xác tên đăng nhập..." style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #9c3d00;border-radius:4px"></p>
     <p><strong>Chọn mệnh giá nạp:</strong><br>
       <select id="m" style="width:100%;padding:8px;margin:4px 0 12px;border:1px solid #9c3d00;border-radius:4px">
@@ -103,7 +103,7 @@
     </p>
     <button onclick="qr()" style="width:100%;padding:10px;background:#b71c1c;color:#ffeb3b;font-weight:bold;border:none;border-radius:6px;font-size:15px">Tạo Mã QR Thanh Toán</button>
     <div id="qbox" style="display:none;text-align:center;margin-top:12px;background:#fff3e0;padding:10px;border-radius:6px;border:1px dashed #b71c1c">
-      <p style="font-weight:bold;color:#1b5e20">Quét mã QR bằng App Ngân Hàng / MoMo</p>
+      <p style="font-weight:bold;color:#1b5e20">Mở App MoMo quét mã QR bên dưới</p>
       <img id="qimg" style="max-width:200px;margin:8px 0;border:3px solid #fff">
       <p>Nội dung CK: <strong id="qnote" style="color:#b71c1c"></strong></p>
     </div>
@@ -115,4 +115,4 @@
   Bản Quyền thuộc về Ngọc Rồng Legend - Điều Khoản Sử Dụng
 </div>
 </div>
-<script>function st(id,btn){document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".nav button").forEach(e=>e.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}function cp(t){navigator.clipboard.writeText(t);alert("Đã sao chép: "+t);}function qr(){var u=document.getElementById("u").value.trim(),m=document.getElementById("m").value;if(!u){alert("Nhập tên tài khoản!");return;}var n="NAP "+u;document.getElementById("qimg").src="https://img.vietqr.io/image/MB-0123456789-compact2.png?amount="+m+"&addInfo="+encodeURIComponent(n);document.getElementById("qnote").innerText=n;document.getElementById("qbox").style.display="block";}</script></body></html>
+<script>function st(id,btn){document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".nav button").forEach(e=>e.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}function cp(t){navigator.clipboard.writeText(t);alert("Đã sao chép: "+t);}function qr(){var u=document.getElementById("u").value.trim(),m=document.getElementById("m").value;if(!u){alert("Nhập tên tài khoản!");return;}var n="NAP "+u;var momoData="2|99|0862502304|NGUYEN MINH TRI||0|0|"+m+"|"+n+"|transfer_myqr";document.getElementById("qimg").src="https://api.qrserver."+"com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(momoData);document.getElementById("qnote").innerHTML=n+"<br><span style=color:#2b1100;font-size:12px>Ví MoMo: <b>0862502304</b> (NGUYEN MINH TRI)</span>";document.getElementById("qbox").style.display="block";}</script></body></html>

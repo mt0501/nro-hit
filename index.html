@@ -3,22 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ngọc Rồng Legend - Tải Game Chính Thức</title>
+<title>Ngọc Rồng Legend - Trang Chủ Chính Thức</title>
 <style>
-  body { margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; padding: 20px; box-sizing: border-box; }
-  .card { background: rgba(30, 41, 59, 0.9); border: 1px solid #f59e0b; border-radius: 16px; padding: 30px 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-  h1 { color: #fbbf24; margin-bottom: 10px; font-size: 26px; text-transform: uppercase; }
-  p { color: #cbd5e1; line-height: 1.5; margin-bottom: 25px; }
-  .btn { display: inline-block; background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; text-decoration: none; font-weight: bold; padding: 15px 30px; border-radius: 50px; font-size: 18px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
-  .note { margin-top: 20px; font-size: 13px; color: #94a3b8; }
+  :root { --primary: #f59e0b; --accent: #ea580c; --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: rgba(15, 23, 42, 0.95); border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100; padding: 12px 16px; }
+  .nav { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .logo { font-size: 20px; font-weight: bold; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px; }
+  .menu { display: flex; gap: 14px; font-size: 14px; }
+  .menu a { color: var(--text); text-decoration: none; font-weight: bold; }
+  .menu a:hover { color: var(--primary); }
+  .hero { background: radial-gradient(circle at top, #1e3a8a 0%, #0b1120 75%); text-align: center; padding: 50px 20px 40px; border-bottom: 1px solid #334155; }
+  .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+  .hero h1 { font-size: 32px; color: #fbbf24; text-transform: uppercase; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(245,158,11,0.4); }
+  .hero p { max-width: 600px; margin: 0 auto 25px; color: #cbd5e1; font-size: 15px; }
+  .btn-group { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 50px; font-weight: bold; text-decoration: none; font-size: 16px; cursor: pointer; border: none; }
+  .btn-download { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; box-shadow: 0 4px 15px rgba(245,158,11,0.4); }
+  .btn-topup { background: #1e293b; color: #fbbf24; border: 2px solid #f59e0b; }
+  .container { max-width: 960px; margin: 0 auto; padding: 30px 16px; }
+  .section-title { text-align: center; font-size: 22px; color: #fbbf24; text-transform: uppercase; margin-bottom: 20px; border-bottom: 2px solid #334155; padding-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 35px; }
+  .card { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+  .card h3 { color: #fbbf24; margin-bottom: 8px; font-size: 17px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .code-box { display: flex; justify-content: space-between; align-items: center; background: #0f172a; border: 1px dashed #f59e0b; padding: 10px 14px; border-radius: 8px; margin-bottom: 10px; }
+  .code-text { font-weight: bold; color: #38bdf8; letter-spacing: 1px; }
+  .btn-copy { background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+  .topup-box { background: var(--card); border: 1px solid #f59e0b; border-radius: 14px; padding: 24px; max-width: 500px; margin: 0 auto 35px; }
+  .form-group { margin-bottom: 14px; text-align: left; }
+  .form-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: bold; }
+  .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; }
+  .qr-result { display: none; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px dashed #475569; }
+  .qr-result img { max-width: 220px; border-radius: 10px; border: 4px solid #fff; margin: 10px 0; }
+  footer { text-align: center; padding: 25px 16px; background: #0f172a; border-top: 1px solid #1e293b; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Ngọc Rồng Legend</h1>
-    <p>Phiên bản Online v1.0 — Tự động cập nhật máy chủ, đầy đủ cải trang, đệ tử và sự kiện mới nhất!</p>
-    <a class="btn" href="https://github.com/mt0501/nro-hit/releases/download/v1.0/NRO_Online_sign.apk">Tải Game Android (.APK)</a>
-    <div class="note">Dung lượng: ~50 MB • Hỗ trợ Android 6.0 trở lên</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">Ngọc Rồng Legend</div>
+    <div class="menu">
+      <a href="#gioi-thieu">Giới Thiệu</a>
+      <a href="#giftcode">Giftcode</a>
+      <a href="#nap-tien">Nạp Tiền</a>
+      <a href="#tai-game">Tải Game</a>
+    </div>
   </div>
+</header>
+
+<section class="hero" id="tai-game">
+  <div class="badge">● MÁY CHỦ ONLINE - HOẠT ĐỘNG 24/7</div>
+  <h1>Ngọc Rồng Legend</h1>
+  <p>Tựa game nhập vai hành động chuẩn nguyên tác 7 Viên Ngọc Rồng. Hệ thống Đệ tử, Cải trang, Săn Boss và Đấu trường rực lửa đang chờ đón các chiến binh!</p>
+  <div class="btn-group">
+    <a class="btn btn-download" href="https://github.com">⬇ Tải Game Android (.APK)</a>
+    <a class="btn btn-topup" href="#nap-tien">💎 Nạp Thẻ / Chuyển Khoản</a>
+  </div>
+  <p style="margin-top:14px; font-size:12px; color:#94a3b8;">Phiên bản v1.0 • Dung lượng ~50MB • Tự động kết nối máy chủ</p>
+</section>
+
+<div class="container">
+  <h2 class="section-title" id="gioi-thieu">Tính Năng Đặc Sắc</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🔥 Cày Cuốc Siêu Mượt</h3>
+      <p>Tỷ lệ rơi vật phẩm, ngọc xanh và vàng cân bằng. Dân cày dễ dàng săn Boss kiếm cải trang VIP và trang bị kích hoạt.</p>
+    </div>
+    <div class="card">
+      <h3>🐉 Hệ Thống Đệ Tử & Hợp Thể</h3>
+      <p>Săn đệ tử Mabư, Berus, Zeno với bộ kỹ năng đa dạng. Hỗ trợ hợp thể bông tai Porata cấp 2, cấp 3 cực ngầu.</p>
+    </div>
+    <div class="card">
+      <h3>⚔️ Đấu Trường & Bang Hội</h3>
+      <p>Tham gia Đại Hội Võ Thuật, Ngọc Rồng Sao Đen, Doanh Trại Độc Nhãn cùng anh em bang hội mỗi ngày.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="giftcode">Giftcode Tân Thủ</h2>
+  <div class="card" style="max-width:500px; margin: 0 auto 35px;">
+    <div class="code-box">
+      <span class="code-text">TANTHU2026</span>
+      <button class="btn-copy" onclick="copyCode(TANTHU2026)">Sao chép</button>
+    </div>
+    <div class="code-box">
+      <span class="code-text">NROLEGEND</span>
+      <button class="btn-copy" onclick="copyCode(NROLEGEND)">Sao chép</button>
+    </div>
+    <p style="font-size:12px; text-align:center;">Nhập mã tại NPC Quy Lão Kame hoặc Nhà trong game để nhận quà.</p>
+  </div>
+
+  <h2 class="section-title" id="nap-tien">Cổng Nạp Tiền Tự Động</h2>
+  <div class="topup-box">
+    <div class="form-group">
+      <label>Tên tài khoản đăng nhập game:</label>
+      <input type="text" id="username" placeholder="Nhập chính xác tên tài khoản...">
+    </div>
+    <div class="form-group">
+      <label>Chọn mệnh giá nạp (VNĐ):</label>
+      <select id="amount">
+        <option value="20000">20.000 VNĐ (Nhận 20.000 Xu)</option>
+        <option value="50000">50.000 VNĐ (Nhận 55.000 Xu)</option>
+        <option value="100000">100.000 VNĐ (Nhận 115.000 Xu)</option>
+        <option value="200000">200.000 VNĐ (Nhận 240.000 Xu)</option>
+        <option value="500000">500.000 VNĐ (Nhận 620.000 Xu)</option>
+      </select>
+    </div>
+    <button class="btn btn-download" style="width:100%;" onclick="taoQR()">Tạo Mã QR Chuyển Khoản</button>
+
+    <div class="qr-result" id="qrResult">
+      <p style="color:#34d399; font-weight:bold;">Quét mã QR bằng App Ngân Hàng hoặc MoMo</p>
+      <img id="qrImg" src="" alt="Mã QR Nạp Tiền">
+      <p style="font-size:13px; color:#cbd5e1;">Nội dung chuyển khoản: <strong id="memoText" style="color:#fbbf24;"></strong></p>
+      <p style="font-size:12px; color:#94a3b8; margin-top:6px;">Lưu ý: Giữ nguyên nội dung chuyển khoản để Admin cộng Xu nhanh nhất.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Ngọc Rồng Legend. Trang chủ chính thức tải game và hỗ trợ người chơi.</p>
+</footer>
+
+<script>
+  function copyCode(code) {
+    navigator.clipboard.writeText(code);
+    alert("Đã sao chép mã Giftcode: " + code);
+  }
+
+  function taoQR() {
+    var user = document.getElementById("username").value.trim();
+    var amount = document.getElementById("amount").value;
+    if (!user) {
+      alert("Vui lòng nhập tên tài khoản game trước!");
+      return;
+    }
+    var memo = "NAP " + user;
+    // Thay MBBank va 0123456789 bang Ngan hang va So tai khoan cua ban
+    var bankId = "MB";
+    var accountNo = "0123456789";
+    var qrUrl = "https://vietqr.io" + bankId + "-" + accountNo + "-compact2.png?amount=" + amount + "&addInfo=" + encodeURIComponent(memo);
+    document.getElementById("qrImg").src = qrUrl;
+    document.getElementById("memoText").innerText = memo;
+    document.getElementById("qrResult").style.display = "block";
+  }
+</script>
+
 </body>
 </html>

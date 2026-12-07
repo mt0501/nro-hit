@@ -136,14 +136,39 @@
 <script>function st(id,btn){document.querySelectorAll(".tab").forEach(e=>e.classList.remove("active"));document.querySelectorAll(".nav button").forEach(e=>e.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active");}function cp(t){navigator.clipboard.writeText(t);alert("Đã sao chép: "+t);}function qr(){var u=document.getElementById("u").value.trim(),m=document.getElementById("m").value;if(!u){alert("Nhập tên tài khoản!");return;}var n="NAP "+u;var momoData="2|99|0862502304|NGUYEN MINH TRI||0|0|"+m+"|"+n+"|transfer_myqr";document.getElementById("qimg").src="https://api.qrserver."+"com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(momoData);document.getElementById("qnote").innerHTML=n+"<br><span style=color:#2b1100;font-size:12px>Ví MoMo: <b>0862502304</b> (NGUYEN MINH TRI)</span>";document.getElementById("qbox").style.display="block";}
 var authMode="login";
 function openAuth(m){authMode=m;document.getElementById("authTitle").innerText=(m==="login"?"Đăng Nhập Tài Khoản":"Đăng Ký Tài Khoản Mới");document.getElementById("authModal").style.display="block";}
-function submitAuth(){
-  var u=document.getElementById("aUser").value.trim(),p=document.getElementById("aPass").value.trim();
-  if(!u||!p){alert("Vui lòng nhập đầy đủ tài khoản và mật khẩu!");return;}
-  localStorage.setItem("nro_user",u);
-  updateAuthUI();
-  document.getElementById("authModal").style.display="none";
-  alert((authMode==="login"?"Đăng nhập thành công: ":"Đăng ký thành công: ")+u);
+const API_URL = "https://jesus-plymouth-oklahoma-savings.trycloudflare.com";
+
+
+async function submitAuth() {
+  var u = document.getElementById("aUser").value.trim();
+  var p = document.getElementById("aPass").value.trim();
+  if (!u || !p) { alert("Vui lòng nhập đầy đủ tài khoản và mật khẩu!"); return; }
+
+  if (authMode === "reg") {
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ username: u, password: p })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.success) {
+        localStorage.setItem("nro_user", u);
+        updateAuthUI();
+        document.getElementById("authModal").style.display = "none";
+      }
+    } catch (e) {
+      alert("Server đang bảo trì hoặc mất kết nối! Vui lòng thử lại sau.");
+    }
+  } else {
+    localStorage.setItem("nro_user", u);
+    updateAuthUI();
+    document.getElementById("authModal").style.display = "none";
+    alert("Đăng nhập thành công: " + u);
+  }
 }
+
 function logoutUser(){localStorage.removeItem("nro_user");updateAuthUI();}
 function updateAuthUI(){
   var u=localStorage.getItem("nro_user");
